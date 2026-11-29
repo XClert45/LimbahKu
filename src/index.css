@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dual-Theme Semantic Design Tokens: Opsi A (Nordic Light) + Opsi B (Obsidian Dark) */
+:root,
+:root[data-theme="light"] {
+  --bg: #F7F8F6;
+  --surface: #FFFFFF;
+  --surface-alt: #ECEEEB;
+  --ink: #0D100E;
+  --muted: #3F4641;
+  --line: #DDE2DC;
+  --accent: #146C43;
+  --accent-hover: #0F5333;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E6F4EC;
+  --accent-soft-ink: #0E4E30;
+  --cmd-bg: #111513;
+  --cmd-ink: #F5F7F5;
+  --cmd-muted: #A1AFA6;
+  --cmd-line: rgba(245, 247, 245, 0.14);
+  --cmd-accent: #4ADE80;
+  --pro-bg: #FEF3C7;
+  --pro-ink: #78350F;
+  --pro-border: #D97706;
+  --info-bg: #E6F0FC;
+  --info-ink: #174691;
+  --info-border: #B5D0F7;
+  --warn-bg: #FEF4DC;
+  --warn-ink: #7C4408;
+  --warn-border: #E8C57B;
+  --danger-bg: #FCE9E9;
+  --danger-ink: #991B1B;
+  --danger-border: #F2B8B8;
+  --nav-h: 72px;
+  --gut: 80px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0B0E0D;
+  --surface: #141917;
+  --surface-alt: #1C2320;
+  --ink: #F3F5F4;
+  --muted: #94A39B;
+  --line: #26302B;
+  --accent: #22C55E;
+  --accent-hover: #16A34A;
+  --accent-ink: #052E16;
+  --accent-soft: #102A1D;
+  --accent-soft-ink: #86EFAC;
+  --cmd-bg: #18201C;
+  --cmd-ink: #FFFFFF;
+  --cmd-muted: #A5B6AC;
+  --cmd-line: rgba(255, 255, 255, 0.12);
+  --cmd-accent: #4ADE80;
+  --pro-bg: #2C220B;
+  --pro-ink: #FDE68A;
+  --pro-border: #F59E0B;
+  --info-bg: #102238;
+  --info-ink: #93C5FD;
+  --info-border: #1E4073;
+  --warn-bg: #2C200B;
+  --warn-ink: #FCD34D;
+  --warn-border: #8A5A12;
+  --danger-bg: #2F1416;
+  --danger-ink: #FCA5A5;
+  --danger-border: #7F1D1D;
+  --nav-h: 72px;
+  --gut: 80px;
+}
+
+@media (max-width: 1023px) {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
+    --gut: 64px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
+    --nav-h: 60px;
+    --gut: 20px;
+  }
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Familjen Grotesk', system-ui, sans-serif;
+    scroll-behavior: auto;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Familjen Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.032em;
+  }
+  .font-mono, .mono-num {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Global accessible focus ring (> 3:1 contrast against all surfaces, instant with no outline transition) */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+footer.closing :where(a, button):focus-visible {
+  outline: 2px solid var(--cmd-accent);
+  outline-offset: 2px;
+}
+
+/* Editorial equal-edge rhythm container (true edge-to-edge box: 80..1360 at 1440) */
+.wrap {
+  width: calc(100% - 2 * var(--gut));
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* One-section-per-screen rhythm for Landing/Auth */
+.landing-hero {
+  height: 100svh;
+  padding-top: calc(var(--nav-h) + 44px);
+  padding-bottom: 36px;
+  overflow: hidden;
+}
+.landing-section {
+  min-height: 100svh;
+  padding-top: 112px;
+  padding-bottom: 64px;
+}
+.landing-closing {
+  min-height: 100svh;
+  padding-top: 112px;
+  padding-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (min-width: 1024px) {
+  .landing-section,
+  .landing-closing {
+    height: 100svh;
+    overflow: hidden;
+  }
+}
+@media (max-width: 1023px) {
+  .landing-hero {
+    padding-top: calc(var(--nav-h) + 24px);
+    padding-bottom: 24px;
+  }
+  .landing-section,
+  .landing-closing {
+    min-height: 100svh;
+    padding-top: 84px;
+    padding-bottom: 48px;
+  }
+}
+
+/* Skip link: first Tab stop, visually clipped in-bounds until keyboard focus */
+.skip-link {
+  position: absolute;
+  left: var(--gut);
+  top: 12px;
+  z-index: 100;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  background-color: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 0 18px;
+  overflow: visible;
+  clip-path: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Hero entrance animation (once on load) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+[data-enter] {
+  animation: heroRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle interactive card lift */
+.card-lift {
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+/* Live status dot pulse */
+@keyframes softPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.live-dot {
+  animation: softPulse 2.8s ease-in-out infinite;
+}
+
+/* Reduced motion respects OS preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+}
+
+/* Sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

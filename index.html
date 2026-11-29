@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id" data-type="software" data-radius="soft" data-buttons="solid" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#146C43" />
+    <meta name="description" content="LimbahKu — Platform operasional pengelolaan sampah organik restoran, penimbangan lokasi driver, dan pasokan peternak maggot BSF." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="LimbahKu — Pengelolaan Sampah Organik Terpadu" />
+    <meta property="og:description" content="Penjemputan terjadwal, timbang aktual di dapur, tracking 9 tahap, dan laporan keuntungan otomatis untuk restoran, driver, dan peternak maggot." />
+    <meta property="og:image" content="/share-og.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LimbahKu — Pengelolaan Sampah Organik Terpadu" />
+    <meta name="twitter:description" content="Platform operasional sirkular untuk restoran, driver transporter, dan peternak maggot BSF." />
+    <title>LimbahKu — Pengelolaan Sampah Organik Terpadu</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('limbahku_theme_v1');
+          var theme = saved === 'dark' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
