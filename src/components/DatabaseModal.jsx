@@ -13,7 +13,7 @@ import { useApp } from '../context/AppContext';
 import { Badge, Button, inputClass } from './UI';
 
 export function DatabaseModal({ open, onClose }) {
-  const { db, supaCfg, syncStatus, configureSupabase, resetAllData, addToast } = useApp();
+  const { db, supaCfg, syncStatus, syncError, configureSupabase, resetAllData, addToast } = useApp();
   const [url, setUrl] = useState(supaCfg.url || '');
   const [anonKey, setAnonKey] = useState(supaCfg.anonKey || '');
   const [table, setTable] = useState(supaCfg.table || 'limbahku_state');
@@ -193,7 +193,12 @@ export function DatabaseModal({ open, onClose }) {
           {syncStatus === 'error' && (
             <div className="flex items-start gap-2 rounded-lg bg-[var(--danger-bg)] border border-[var(--danger-border)] p-3 text-xs text-[var(--danger-ink)]">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-              <span>Pastikan RLS policy mengizinkan read/write untuk anon key pada tabel limbahku_state.</span>
+              <div className="space-y-1 min-w-0 break-words">
+                <div className="font-bold">Detail Error Koneksi Supabase:</div>
+                <div className="font-mono text-[11px]">
+                  {syncError || 'Pastikan tabel limbahku_state sudah dibuat di SQL Editor dan RLS dinonaktifkan.'}
+                </div>
+              </div>
             </div>
           )}
         </div>

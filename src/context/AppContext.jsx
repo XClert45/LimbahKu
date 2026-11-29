@@ -43,6 +43,7 @@ export function AppProvider({ children }) {
   const [toasts, setToasts] = useState([]);
   const [supaCfg, setSupaCfg] = useState(() => getSupabaseConfig());
   const [syncStatus, setSyncStatus] = useState(() => (getSupabaseConfig().enabled ? 'syncing' : 'local'));
+  const [syncError, setSyncError] = useState('');
   const lastUpdatedAtRef = useRef(db.updatedAt || '');
   const isPushingRef = useRef(false);
 
@@ -64,8 +65,14 @@ export function AppProvider({ children }) {
         isPushingRef.current = true;
         setSyncStatus('syncing');
         pushToSupabase(saved, supaCfg)
-          .then(() => setSyncStatus('synced'))
-          .catch(() => setSyncStatus('error'))
+          .then(() => {
+            setSyncError('');
+            setSyncStatus('synced');
+          })
+          .catch((err) => {
+            setSyncError(err?.message || 'Gagal mengirim ke Supabase');
+            setSyncStatus('error');
+          })
           .finally(() => {
             isPushingRef.current = false;
           });
@@ -108,16 +115,23 @@ export function AppProvider({ children }) {
             lastUpdatedAtRef.current = remoteDb.updatedAt || new Date().toISOString();
             setDb(remoteDb);
           }
+          setSyncError('');
           setSyncStatus('synced');
         } else if (isInitial) {
           // Table empty or older schema version: push current v3 seed so all devices share it
           const seedToPush = saveLocalDb({ ...db, updatedAt: new Date().toISOString() });
           lastUpdatedAtRef.current = seedToPush.updatedAt;
           await pushToSupabase(seedToPush, supaCfg);
-          if (!cancelled) setSyncStatus('synced');
+          if (!cancelled) {
+            setSyncError('');
+            setSyncStatus('synced');
+          }
         }
-      } catch {
-        if (!cancelled) setSyncStatus('error');
+      } catch (err) {
+        if (!cancelled) {
+          setSyncError(err?.message || 'Gagal membaca dari Supabase');
+          setSyncStatus('error');
+        }
       }
     };
 
@@ -887,9 +901,11 @@ export function AppProvider({ children }) {
       setSyncStatus('syncing');
       try {
         await pushToSupabase(db, cfg);
+        setSyncError('');
         setSyncStatus('synced');
         addToast('Tersambung & tersinkron ke Supabase Cloud DB!', 'emerald');
       } catch (err) {
+        setSyncError(err?.message || 'Gagal terhubung ke Supabase.');
         setSyncStatus('error');
         addToast(err.message || 'Gagal terhubung ke Supabase.', 'red');
       }
@@ -1007,6 +1023,7 @@ export function AppProvider({ children }) {
     unreadCount,
     supaCfg,
     syncStatus,
+    syncError,
     loginAs,
     switchRole,
     logout,
